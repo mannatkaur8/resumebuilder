@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>signup</title>
+    <link rel="stylesheet" href="signup.css">
+</head>
+<body> 
+   
+     <div class="header">
+    <div class="logo">
+        <h1>ResuMeUp</h1>
+    </div>
+
+    <nav>
+        <ul class="nav-links">
+            <li><a href="index.html">HOME</a></li>  
+            <li><a href="templates.html">TEMPLATES</a></li>
+            <li><a href="aboutus.html">ABOUT US</a></li>
+        </ul>
+    </nav>
+        <div class="auth-buttons">
+        <a href="signup.html"><button>Sign Up</button></a>
+        <a href="login.html"><button>Login</button></a>
+    </div>
+    </div>
+    
+    <div class="signup-box">
+     <form action="signup.php" method="POST">
+
+      
+        <img class=userlogoimg src="userlogo.jpeg" alt="user">
+          <h2>Signup</h2>
+    <div class="sign">
+        <label for="name"><b>Name</b></label>
+        <input type="text" placeholder="Enter Name" name="name" required>
+        <br>
+    
+        <label for="uname"><b>Username</b></label>
+        <input type="text" placeholder="Enter Username" name="uname" required>
+        <br>
+    
+        <label for="email"><b>Email</b></label></label>
+        <input type="email" placeholder="Enter email" name="email" required>
+        <br>
+    
+        <label for="psw"><b>Password</b></label>
+        <input type="password" placeholder="Enter Password" name="psw" required>
+        <br>
+    
+        <label for="cpsw"><b>Confirm Password</b></label>
+        <input type="password" placeholder="Enter Password" name="cpsw" required>
+        <br>
+    
+        <button type="submit">Sign Up</button>
+    </form>
+    </div>
+     </div>
+    
+        <footer>
+            <p>&copy; 2025 ResuMeUp. all rights are reserved.</p>
+        </footer>
+    </body>
+    </html>
+

@@ -1,0 +1,616 @@
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f0eff4;
+    color: #0D1821;
+}
+
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 70% 30%, rgba(255, 182, 193, 0.4), transparent 30%),  /* Baby Pink */
+        radial-gradient(circle at 20% 80%, rgba(173, 216, 230, 0.4), transparent 30%),  /* Baby Blue */
+        radial-gradient(circle at 60% 70%, rgba(255, 255, 204, 0.35), transparent 30%), /* Light Yellow */
+        radial-gradient(circle at 40% 20%, rgba(216, 191, 216, 0.4), transparent 30%),  /* Light Purple */
+        radial-gradient(circle at 80% 50%, rgba(255, 253, 208, 0.3), transparent 30%);  /* Cream */
+    filter: blur(80px);
+    opacity: 0.9;
+}
+
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    background-color: #E6AACE;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #BFCC94;
+}
+
+/* Nav/Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #0D1821;
+    padding: 18px 40px;
+    color: white;
+}
+
+/* Left: Logo */
+.logo h1 {
+    margin: 0;
+    color: #E6AACE;
+    font-size: 26px;
+}
+
+/* Center: Nav Links */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li a {
+    color: #F0F4EF;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Right: Auth Buttons */
+.auth-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.auth-buttons button {
+    font-size: 16px;
+    /* border-radius: 10%; */
+}
+ 
+/*-----------------------------*/
+
+.hero-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 60px 80px;
+    gap: 40px;
+    background-color: #F0F4EF;
+    flex-wrap: wrap;
+}
+
+.hero-text {
+    flex: 1;
+    max-width: 50%;
+}
+
+.hero-text h2 {
+    font-size: 44px;
+    color: #0D1821;
+    margin-bottom: 25px;
+    font-weight: 900;
+}
+
+.hero-text button {
+    background-color: #E6AACE;
+    color: #0D1821;
+    font-size: 18px;
+    padding: 15px 28px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 140px;
+    margin-top: 37px;
+}
+
+.hero-text button:hover {
+    background-color: #d395b8;
+}
+
+.hero-image {
+    flex: 1;
+    max-width: 50%;
+    width: 100%;
+    height: 500px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    z-index: 1;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    border-radius: 12px;
+}
+
+.hero-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+     width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85; /* Slight transparency to blend with gradient */
+  
+}
+
+
+
+
+
+/* Highlight Section Styling */
+.highlight-section {
+    text-align: center;
+    padding: 60px 30px;
+    background-color: #F0F4EF;
+}
+
+/* Title Styling */
+.highlight-section h2 {
+    font-size: 36px;
+    color: #0D1821;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Subtext Styling */
+.sub-text {
+    font-size: 22px;
+    color: #161718;
+    margin-bottom: 30px;
+}
+
+/* Image Container with Gradient Background */
+.highlight-image-container {
+
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fad0c4, #fbc2eb, #a6c1ee);
+    padding: 20px;
+    border-radius: 10px;
+    display: inline-block;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* Image Styling with Hover Effect */
+.highlight-image-container img {
+    max-width: 500px;
+    width: 100%;
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.highlight-image-container:hover img {
+    transform: scale(1.03);
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+
+.highlight-section {
+    position: relative;
+    padding: 60px 20px;
+    text-align: center;
+    z-index: 1;
+    overflow: hidden;
+}
+
+/* Background effect behind the entire section */
+.highlight-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 70% 30%, rgba(255, 182, 193, 0.3), transparent 50%),  /* Baby Pink */
+        radial-gradient(circle at 20% 80%, rgba(173, 216, 230, 0.3), transparent 50%),  /* Baby Blue */
+        radial-gradient(circle at 60% 70%, rgba(255, 255, 204, 0.3), transparent 50%),  /* Light Yellow */
+        radial-gradient(circle at 40% 20%, rgba(216, 191, 216, 0.3), transparent 50%),  /* Light Purple */
+        radial-gradient(circle at 80% 50%, rgba(255, 253, 208, 0.2), transparent 50%);  /* Cream */
+    filter: blur(80px);
+    z-index: -1;
+}
+
+
+
+
+
+/* Bottom Description Styling */
+.bottom-description {
+    font-size: 21px;
+    color: #18191a;
+    margin-top: 30px;
+}
+
+/* ------------------template--------------------------- */
+
+/* Template section styles */
+.temptext {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.temptext p:first-child {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #0D1821;
+}
+
+.temptext p:nth-child(2) {
+    font-size: 21px;
+    color: #0f0f0f;
+    /* max-width: 800px; */
+    /* margin: 10px auto 30px; */
+}
+
+
+.tempimgcont {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px; /* more space between images */
+    padding: 20px;
+    text-align: center;
+}
+
+.tempimgcont div {
+    flex: 1 1 300px; /* increased minimum width */
+    max-width: 350px;
+}
+
+.tempimg {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 2px solid #385063; /* black border */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.tempimg:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+
+.chola, .rangde, .basanti {
+    font-size: 17px;
+    margin-top: 10px;
+    color: #27292c;
+}
+
+.button2 {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.button2 button {
+    background-color: #E6AACE;
+    color: #0D1821;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.button2 button:hover {
+    background-color: #BFCC94;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .tempimgcont {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* ------------------------------------------------- */
+
+.text1 p {
+  text-align: center;
+  font-weight: 700;
+  font-size: 28px;
+  margin-bottom: 40px;
+  margin-top: 55px;
+  padding: 40px 20px;
+}
+
+
+.text0 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 50px;
+  gap: 30px;
+  padding: 0 100px; 
+}
+
+
+/* Text block container */
+.text0 .text-block {
+  max-width: 400px;
+}
+
+/* Step heading */
+.text0 h1 {
+  font-weight: 700;
+  font-size: 24px;
+  margin: 0 0 8px 0;
+  text-align: left;
+}
+
+/* Step paragraph */
+.text0 p {
+  font-size: 16px;
+  margin: 0;
+  line-height: 1.4;
+  text-align: left;
+}
+
+/* Images - no border or shadow */
+.img1, .img2, .img3 {
+  width: 500px;
+  height: 450px;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Zig-zag pattern */
+/* Step 1: text left, image right */
+.text0:nth-child(2) {
+  flex-direction: row;
+    margin-left: 40px;
+}
+
+/* Step 2: image left, text right */
+.text0:nth-child(3) {
+  flex-direction: row-reverse;
+  margin-right: 40px;
+}
+
+/* Step 3: text left, image right */
+.text0:nth-child(4) {
+  flex-direction: row;
+  margin-left:40px;
+}
+
+/* Button container */
+.button2 {
+  text-align: center;
+  margin-top: 40px;
+  margin-bottom:40px;;
+}
+
+/* ----------------footer------------------------- */
+footer {
+  background-color: #0D1821; /* Rich black */
+  color: #F0F4EF;            /* Baby powder */
+  text-align: center;
+  padding: 20px 0;
+  font-size: 16px;
+  margin-top: 60px;
+  letter-spacing: 0.5px;
+}
+
+footer p {
+  margin: 0;
+}
+
+.teamimg img {
+    width: 100%;
+    max-width: 2200px;
+    height: auto;
+}
+
+
+/* ---------------------------------------------prsnledu information page----------------------------------------------- */
+.info-form,
+.Educationalinfo,
+.additional-info {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #F0F4EF; /* Baby powder */
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(13, 24, 33, 0.15); /* Rich black with transparency */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #0D1821; /* Rich black */
+}
+
+/* Headings */
+.info-form h2,
+.Educationalinfo h2,
+.additional-info h2 {
+  text-align: center;
+  color: #344966; /* Indigo dye */
+  margin-bottom: 20px;
+}
+
+/* Labels */
+.info-form label,
+.Educationalinfo label,
+.additional-info label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+  color: #0D1821; /* Rich black */
+}
+
+/* Inputs */
+.info-form input[type="text"],
+.info-form input[type="email"],
+.Educationalinfo input[type="text"],
+.additional-info textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 2px solid #BFCC94; /* Sage */
+  border-radius: 8px;
+  font-size: 14px;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  transition: border-color 0.3s, background-color 0.3s;
+  resize: vertical;
+}
+
+.info-form input:focus,
+.Educationalinfo input:focus,
+.additional-info textarea:focus {
+  border-color: #344966; /* Indigo dye */
+  background-color: #F0F4EF; /* Baby powder */
+  outline: none;
+}
+
+/* Button styling */
+.next-btn {
+  margin-top: 30px;
+  text-align: right;
+  margin-right: 22px;;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .info-form,
+  .Educationalinfo,
+  .additional-info {
+    margin: 20px;
+    padding: 20px;
+  }
+}
+
+/* Hide the real file input */
+input[type="file"] {
+  display: none;
+}
+
+/* Custom styled button */
+.custom-file-upload {
+  display: inline-block;
+  padding: 6px 6px;
+  font-size: 13px;
+  background-color: #85b3f3; /* Indigo dye */
+  color: #F0F4EF; /* Baby powder */
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  width: 14%;
+}
+
+.custom-file-upload:hover {
+  background-color: #E6AACE; /* Lavender pink */
+  color: #0D1821; /* Rich black */
+}
+
+label[for="photo"] { margin-bottom: 0.1px; }
+
+/* --------------------------------------------------workskill page--------------------------------------------------- */
+.work, .skill, .language {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #F0F4EF; /* Baby powder */
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(13, 24, 33, 0.15); /* Rich black with transparency */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #0D1821; /* Rich black text */
+}
+
+/* Labels */
+.work label,
+.skill label,
+.language label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #0D1821; /* Rich black */
+}
+
+/* Inputs and textarea */
+.work input[type="text"],
+.work input[type="number"],
+.work input[type="date"],
+.skill textarea,
+.language textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 2px solid #BFCC94; /* Sage */
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border-color 0.3s, background-color 0.3s;
+    background-color: #ffffff;
+}
+
+.work input[type="text"]:focus,
+.work input[type="number"]:focus,
+.work input[type="date"]:focus,
+.skill textarea:focus,
+.language textarea:focus {
+    border-color: #344966; /* Indigo dye */
+    background-color: #F0F4EF; /* Baby powder */
+    outline: none;
+}
+
+/* Checkbox */
+.work input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+/* Button aligned right without styling */
+.skill button[type="submit"] {
+    display: block;
+    margin-top: 30px;
+    margin-left: auto; /* Push button to the right */
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .work, .skill, .language {
+        margin: 20px;
+        padding: 20px;
+    }
+
+    .skill button[type="submit"] {
+        width: 100%;
+        margin-left: 0;
+        font-size: 16px;
+    }
+}
+
+.work h2,
+.skill h2,
+.language h2 {
+    text-align: center;
+    color: #344966; 
+    margin-bottom: 20px; /* Add spacing below heading */
+}
+
+.submit-btn {
+  text-align: center;
+  margin-top: 20px;
+}

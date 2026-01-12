@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOME</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body> 
+
+    <div class="header">
+    <div class="logo">
+        <h1>ResuMeUp</h1>
+    </div>
+
+    <nav>
+        <ul class="nav-links">
+            <li><a href="index.html">HOME</a></li>  
+            <li><a href="templates.html">TEMPLATES</a></li>
+            <li><a href="aboutus.html">ABOUT US</a></li>
+        </ul>
+    </nav>
+
+    <div class="auth-buttons">
+        <a href="signup.html"><button>Sign Up</button></a>
+        <a href="login.html"><button>Login</button></a>
+    </div>
+</div>
+  <!-- Combined Form for Work, Skills & Languages -->
+  <form id="workSkillForm" onsubmit="saveWorkSkill(event)">
+    <div class="work">
+      <h2>Work Experience</h2>
+
+      <label for="jobTitle">What was your Title</label>
+      <input type="text" id="jobTitle" placeholder="Enter your job title"  />
+
+      <label for="companyName">Which Company you worked for</label>
+      <input type="text" id="companyName" placeholder="Enter company name"  />
+
+      <label for="experienceYears">Your years of Experience</label>
+      <input type="number" id="experienceYears" placeholder="Enter number of years"  />
+
+      <label for="location">Location</label>
+      <input type="text" id="location" placeholder="e.g. Maharashtra"  />
+
+      <label for="start">Start Date:</label>
+      <input type="date" id="start"  />
+
+      <label for="end">End Date:</label>
+      <input type="date" id="end"  />
+
+      <label for="status">
+        <input type="checkbox" id="status" />
+        I currently Work here
+      </label>
+    </div>
+
+    <div class="skill">
+      <h2>Skills</h2>
+      <label for="description">Skills:</label>
+      <textarea id="description" placeholder="Enter your skills here..." ></textarea>
+    </div>
+
+    <div class="language">
+      <h2>Languages</h2>
+      <label for="languages">Languages Known:</label>
+      <textarea id="languages" placeholder="Enter languages you know..." ></textarea>
+    </div>
+
+    <div class="submit-btn">
+      <button type="submit">Finish</button>
+    </div>
+  </form>
+
+  <footer>
+    <p>&copy; 2025 ResuMeUp. All rights are reserved.</p>
+  </footer>
+
+  <!-- JavaScript to Save Work, Skills & Languages Info -->
+  <script>
+    function saveWorkSkill(event) {
+      event.preventDefault();
+
+      const workData = {
+        jobTitle: document.getElementById('jobTitle').value,
+        companyName: document.getElementById('companyName').value,
+        experienceYears: document.getElementById('experienceYears').value,
+        location: document.getElementById('location').value,
+        startDate: document.getElementById('start').value,
+        endDate: document.getElementById('end').value,
+        currentlyWorking: document.getElementById('status').checked,
+        skills: document.getElementById('description').value,
+        languages: document.getElementById('languages').value   // Added languages here
+      };
+
+      localStorage.setItem('resume_work', JSON.stringify(workData));
+      const selectedTemplate = localStorage.getItem('selectedTemplate');
+
+if (selectedTemplate === 'simple') {
+  window.location.href = 'finalpreview.html';
+} else if (selectedTemplate === 'modern') {
+  window.location.href = 'secondtemplate.html';
+} else {
+  alert('No template selected. Please go back and choose one.');
+}
+    }
+  </script>
+
+</body>
+</html>

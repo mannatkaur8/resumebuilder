@@ -1,0 +1,184 @@
+@page {
+  size: A4;
+  margin: 0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 10pt;
+  background: rgb(221, 220, 238);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Hide download button when printing */
+@media print {
+  .download-button-container {
+    display: none !important;
+  }
+}
+
+/* Download Button Styling */
+.download-button-container {
+  width: 100%;
+  text-align: center;
+  margin: 30px 0;
+}
+
+.download-button-container button {
+  background-color: #344966;
+  color: #F0F4EF;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 16px;
+  box-shadow: 0 4px 8px rgba(52, 73, 102, 0.4);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.download-button-container button:hover {
+  background-color: #BFCC94;
+  color: #344966;
+  box-shadow: 0 6px 12px rgba(191, 204, 148, 0.7);
+  transform: translateY(-2px);
+}
+
+/* Resume Layout */
+.resume-container {
+  width: 190mm;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  border-radius: 10px;
+  background: #71a2b6;
+  margin-top: 30px;
+}
+
+/* Left Panel */
+.left-panel {
+  width: 35%;
+  background-color: #344966;
+  color: #F0F4EF;
+  padding: 15px 15px 15px 20px; /* left padding added */
+  box-sizing: border-box;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-photo img {
+  width: 130px;
+  height: 160px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 2px solid #BFCC94;
+  margin-bottom: 10px;
+}
+
+.left-panel h2 {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.section-boxes {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.section-box {
+  text-align: left;
+  padding-left: 5px;
+}
+
+.section-box h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+  color: #F0F4EF;
+}
+
+.section-box ul {
+  list-style: disc;
+  padding-left: 20px;
+  margin: 0;
+}
+
+.section-box ul li {
+  font-size: 13px;
+  margin: 4px 0;
+  color: #F0F4EF;
+}
+
+.section-box ul li::marker {
+  color: #BFCC94;
+}
+
+.contact-info p {
+  margin: 5px 0;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+}
+
+.left-panel i {
+  margin-right: 6px;
+  color: #E6AACE;
+}
+
+/* Right Panel */
+.right-panel {
+  width: 65%;
+  padding: 15px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.right-panel .section-box {
+  background-color: #F0F4EF;
+  padding: 12px 15px;
+  border-left: 4px solid #BFCC94;
+  border-radius: 8px;
+}
+
+.right-panel h2 {
+  font-size: 16px;
+  margin-bottom: 8px;
+  color: #344966;
+}
+
+.right-panel p {
+  font-size: 13px;
+  margin: 4px 0;
+  line-height: 1.4;
+}
+
+.right-panel ul {
+  list-style: disc;
+  padding-left: 18px;
+}
+
+.right-panel ul li {
+  font-size: 13px;
+  margin-bottom: 4px;
+  color: #0D1821;
+}
+
+.right-panel i {
+  margin-right: 6px;
+  color: #344966;
+}

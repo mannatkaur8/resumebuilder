@@ -1,0 +1,197 @@
+/* Reset some basics */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f5f7fa;
+  color: #333;
+  line-height: 1.5;
+  padding: 20px;
+}
+
+.resume-container {
+  display: flex;
+  max-width: 900px;
+  margin: 0 auto;
+  background: white;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.left-panel {
+  width: 35%;
+  background: #f892eb; /* dark slate */
+  color: white;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.profile-photo {
+  width: 150px; /* or whatever fits your layout */
+  height: 150px;
+  overflow: hidden;
+  border-radius: 50%; /* optional, for circular image */
+  margin: auto;
+}
+
+.profile-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+.left-panel h2#fullName {
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  letter-spacing: 1.2px;
+}
+
+.section-boxes {
+  width: 100%;
+  text-align: left;
+}
+
+.section-box {
+  margin-bottom: 25px;
+}
+
+.section-box h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  border-bottom: 2px solid #ecc94b;
+  padding-bottom: 4px;
+}
+
+.section-box p,
+.section-box ul {
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.section-box ul {
+  list-style: none;
+  padding-left: 15px;
+}
+
+.section-box ul li {
+  margin-bottom: 8px;
+  position: relative;
+  padding-left: 15px;
+}
+
+.section-box ul li::before {
+  content: '•';
+  color: #ecc94b;
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+
+.contact-info p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  color: #f6e05e; /* lighter yellow */
+}
+
+.contact-info i {
+  min-width: 18px;
+  text-align: center;
+}
+
+.right-panel {
+  width: 65%;
+  padding: 30px 35px;
+  color: #1a202c; /* dark text */
+  overflow-wrap: break-word;
+}
+
+.right-panel .section-box {
+  margin-bottom: 30px;
+}
+
+.right-panel h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #2d3748;
+  border-bottom: 2px solid #ecc94b;
+  padding-bottom: 6px;
+}
+
+.right-panel p,
+.right-panel ul {
+  font-size: 1rem;
+  color: #4a5568;
+}
+
+.right-panel ul {
+  list-style: disc inside;
+  padding-left: 20px;
+}
+
+.right-panel ul li {
+  margin-bottom: 10px;
+}
+
+.right-panel p strong {
+  color: #2b6cb0;
+}
+
+.right-panel p i {
+  color: #718096;
+  margin-right: 6px;
+}
+
+.download-button-container {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.download-btn {
+  background-color: #ecc94b;
+  color: #1a202c;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgb(236 201 75 / 0.5);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.download-btn:hover {
+  background-color: #d69e2e;
+  color: white;
+}
+
+@media (max-width: 720px) {
+  .resume-container {
+    flex-direction: column;
+  }
+  .left-panel, .right-panel {
+    width: 100%;
+    padding: 20px;
+  }
+  .left-panel {
+    text-align: center;
+  }
+}

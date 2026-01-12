@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resume Preview</title>
+  <link rel="stylesheet" href="finalpreview.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- Resume -->
+  <div class="resume-container" id="resume">
+    <div class="left-panel">
+      <div class="profile-photo">
+        <img id="photoPreview" src="default-ppngrofile." alt="Profile Photo" />
+      </div>
+      <h2 id="fullName"></h2>
+
+      <!-- Wrapped all left sections -->
+      <div class="section-boxes">
+        <div class="contact-info section-box">
+          <h3>Contact</h3>
+          <p><i class="fas fa-envelope"></i> <span id="email"></span></p>
+          <p><i class="fas fa-phone"></i> <span id="phone"></span></p>
+          <p><i class="fas fa-location-dot"></i> <span id="address"></span></p>
+        </div>
+
+        <div class="section-box education">
+          <h3>Education</h3>
+          <ul>
+            <li id="degree">Bachelor of Technology in Computer Science</li>
+            <li id="university">XYZ University</li>
+            <li id="graduation">Graduated: 2024</li>
+          </ul>
+        </div>
+
+        <div class="section-box skills">
+          <h3>Skills</h3>
+          <ul id="skills"></ul>
+        </div>
+
+        <div class="section-box languages">
+          <h3>Languages</h3>
+          <ul id="languages"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="section-box">
+        <h2>Professional Summary</h2>
+        <p id="summary"></p>
+      </div>
+
+      <div class="section-box">
+        <h2>Work Experience</h2>
+        <p><strong id="jobTitle"></strong> at <strong id="companyName"></strong></p>
+        <p><i class="fas fa-calendar-alt"></i> <span id="startEnd"></span></p>
+        <p><i class="fas fa-map-marker-alt"></i> <span id="location"></span></p>
+        <p><i class="fas fa-briefcase"></i> <span id="experienceYears"></span> years</p>
+      </div>
+
+      <div class="section-box">
+        <h2>Certifications</h2>
+        <ul id="certifications"></ul>
+      </div>
+
+      <div class="section-box">
+        <h2>Projects</h2>
+        <ul id="projects"></ul>
+      </div>
+
+      <div class="section-box">
+        <h2>Hobbies</h2>
+        <ul id="hobbies"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Download Button -->
+  <div class="download-button-container">
+    <button id="downloadBtn" class="download-btn">
+      <i class="fas fa-download"></i> Download Resume
+    </button>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script>
+    const personal = JSON.parse(localStorage.getItem("resume_personal") || "{}");
+    const work = JSON.parse(localStorage.getItem("resume_work") || "{}");
+
+    document.getElementById("fullName").innerText = personal.fullName || "";
+    document.getElementById("email").innerText = personal.email || "";
+    document.getElementById("phone").innerText = personal.phone || "";
+    document.getElementById("address").innerText = personal.address || "";
+    document.getElementById("photoPreview").src = personal.photo || "default-profile.png";
+
+    document.getElementById("degree").innerText = personal.degree || "";
+    document.getElementById("university").innerText = personal.university || "";
+    document.getElementById("graduation").innerText = personal.graduation || "";
+
+    document.getElementById("summary").innerText = personal.professionalSummary || "";
+    document.getElementById("jobTitle").innerText = work.jobTitle || "";
+    document.getElementById("companyName").innerText = work.companyName || "";
+    document.getElementById("startEnd").innerText = `${work.startDate || ""} - ${work.currentlyWorking ? "Present" : work.endDate || ""}`;
+    document.getElementById("location").innerText = work.location || "";
+    document.getElementById("experienceYears").innerText = work.experienceYears || "";
+
+    function formatList(targetId, data) {
+      const element = document.getElementById(targetId);
+      if (!data || data.trim() === "") {
+        element.innerHTML = "<li><i>Not Provided</i></li>";
+        return;
+      }
+      const items = data.split(",").map(item => item.trim()).filter(item => item !== "");
+      element.innerHTML = items.map(item => `<li>${item}</li>`).join("");
+    }
+
+    formatList("skills", work.skills);
+    formatList("languages", work.languages);
+    formatList("certifications", personal.certifications);
+    formatList("projects", personal.projects);
+    formatList("hobbies", personal.hobbies);
+
+    // Download Button Functionality
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      const element = document.getElementById("resume");
+      const opt = {
+        margin: 0.3,
+        filename: 'My_Resume.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+      };
+      html2pdf().set(opt).from(element).save();
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOME</title>
+    <link rel="stylesheet" href="template.css">
+</head>
+<body> 
+
+    <div class="header">
+    <div class="logo">
+        <h1>ResuMeUp</h1>
+    </div>
+
+    <nav>
+        <ul class="nav-links">
+            <li><a href="index.html">HOME</a></li>  
+            <li><a href="templates.html">TEMPLATES</a></li>
+            <li><a href="aboutus.html">ABOUT US</a></li>
+        </ul>
+    </nav>
+
+    <div class="auth-buttons">
+        <a href="signup.html"><button>Sign Up</button></a>
+        <a href="login.html"><button>Login</button></a>
+    </div>
+</div>
+    <div class="h1">
+        <h1>Choose Resume Templates</h1>
+        <p>We provide various resume templates, according to your use like simple, word, professional, etc.</p>
+    </div>
+
+    <div class="simple">
+        <h2>Simple Templates</h2>
+        <ul class="simpleresume">
+           <li><a href="#" onclick="chooseTemplate('simple')"><img src="4.png" alt="simple-template"></a></li>
+            <li><img src="5.png" alt="simple-template"></li>
+            <li><img src="6.png" alt="simple-template"></li>
+            <li><img src="7.png" alt="simple-template"></li>
+        </ul>
+    </div>
+
+    <div class="modern">
+        <h2>Modern Templates</h2>
+        <ul class="modernresume">
+             <li><a href="#" onclick="chooseTemplate('modern')"><img src="8.png" alt="modern-template"></a></li>
+            <li><img src="9.png" alt="modern-template"></li>
+            <li><img src="10.png" alt="modern-template"></li>
+            <li><img src="11.png" alt="modern-template"></li>
+        </ul>
+    </div>
+
+    <div class="professional">
+        <h2>Professional Templates</h2>
+        <ul class="professionalresume">
+            <li><img src="12.png" alt="professional-template"></li>
+            <li><img src="13.png" alt="professional-template"></li>
+            <li><img src="14.png" alt="professional-template"></li>
+            <li><img src="15.png" alt="professional-template"></li>
+        </ul>
+    </div>
+    <script >
+
+  function chooseTemplate(template) {
+    localStorage.setItem('selectedTemplate', template);
+    window.location.href = 'personalinfo.html';  // Go to form after selecting template
+  }
+
+</script>
+</body>
+<footer>
+    <p>&copy; 2025 ResuMeUp. all rights are reserved.</p>
+</footer>
+</html>

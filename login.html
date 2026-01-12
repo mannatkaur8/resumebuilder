@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body> 
+   
+     <div class="header">
+    <div class="logo">
+        <h1>ResuMeUp</h1>
+    </div>
+
+    <nav>
+        <ul class="nav-links">
+            <li><a href="index.html">HOME</a></li>  
+            <li><a href="templates.html">TEMPLATES</a></li>
+            <li><a href="aboutus.html">ABOUT US</a></li>
+        </ul>
+    </nav>
+        <div class="auth-buttons">
+        <a href="signup.html"><button>Sign Up</button></a>
+        <a href="login.html"><button>Login</button></a>
+    </div>
+     </div>
+    
+
+   <form action="login.php" method="POST">
+
+        <div class="login">
+            <h2>Login in your account</h2>
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" placeholder="Enter your username" required><br>
+            
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required><br>
+            
+            <button type="submit">Login</button>
+        </div>
+    </form>
+    
+        <footer>
+            <p>&copy; 2025 ResuMeUp. all rights are reserved.</p>
+        </footer>
+    </body>
+    </html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOME</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body> 
+
+    <div class="header">
+    <div class="logo">
+        <h1>ResuMeUp</h1>
+    </div>
+
+    <nav>
+        <ul class="nav-links">
+            <li><a href="index.html">HOME</a></li>  
+            <li><a href="templates.html">TEMPLATES</a></li>
+            <li><a href="aboutus.html">ABOUT US</a></li>
+        </ul>
+    </nav>
+
+    <div class="auth-buttons">
+        <a href="signup.html"><button>Sign Up</button></a>
+        <a href="login.html"><button>Login</button></a>
+    </div>
+</div>
+
+
+  <form id="personalForm" class="info-form" onsubmit="savePersonalInfo(event)">
+    <div class="personalinfo">
+      <h2>Personal Information</h2><br />
+
+      <label for="FullName"><b>Full Name</b></label>
+      <input type="text" placeholder="Enter name" name="FullName"  /><br />
+
+      <label for="email"><b>Email</b></label>
+      <input type="email" placeholder="Enter email" name="email" /><br />
+
+      
+
+      <label for="phonenumber"><b>Phone Number</b></label>
+      <input type="text" placeholder="Enter phone number" name="phonenumber"  /><br />
+
+      <label for="address"><b>Address</b></label>
+      <input type="text" placeholder="Enter address" name="address"  /><br />
+
+      <label for="photo"><b>Upload Photo</b></label>
+      <label class="custom-file-upload">
+      <input type="file" id="photo" accept="image/*" >
+         Choose Photo
+      </label>
+
+
+
+      <div class="Educationalinfo">
+      <h2>Educational Information</h2><br />
+
+      <label for="degree"><b>Degree</b></label>
+      <input type="text" placeholder="Enter your degree (e.g. B.Tech)" name="degree" /><br />
+
+      <label for="university"><b>University/College</b></label>
+      <input type="text" placeholder="Enter your university/college name" name="university"  /><br />
+
+      <label for="Graduation"><b>Graduation Year</b></label>
+      <input type="text" placeholder="Enter your graduation year" name="Graduation"  /><br />
+      </div>
+
+      <div class="additional-info">
+      <h2>Additional Information</h2><br />
+
+      <label for="professionalSummary"><b>Professional Summary or Objective</b></label>
+      <textarea
+        name="professionalSummary"
+        rows="4"
+        placeholder="Write a brief professional summary or objective"
+        
+      ></textarea>
+
+      <label for="hobbies"><b>Hobbies & Interests</b></label>
+      <textarea
+        name="hobbies"
+        rows="3"
+        placeholder="List your hobbies and interests"
+      ></textarea>
+
+      <label for="achievements"><b>Achievements / Awards</b></label>
+      <textarea
+        name="achievements"
+        rows="3"
+        placeholder="List your achievements or awards"
+      ></textarea>
+
+      <label for="certifications"><b>Certifications</b></label>
+      <textarea
+        name="certifications"
+        rows="3"
+        placeholder="List your certifications"
+      ></textarea>
+
+      <label for="projects"><b>Projects</b></label>
+      <textarea
+        name="projects"
+        rows="4"
+        placeholder="Describe your key projects"
+      ></textarea>
+    </div>
+
+    <div class="next-btn">
+      <button type="submit">Next</button>
+    </div>
+  </form>
+
+  <footer>
+    <p>&copy; 2025 ResuMeUp. All rights are reserved.</p>
+  </footer>
+
+  <script>
+    function savePersonalInfo(event) {
+      event.preventDefault();
+
+      const fileInput = document.getElementById("photo");
+      const file = fileInput.files[0];
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function () {
+          const personalData = {
+            fullName: document.querySelector('[name="FullName"]').value,
+            email: document.querySelector('[name="email"]').value,
+            
+            phone: document.querySelector('[name="phonenumber"]').value,
+            address: document.querySelector('[name="address"]').value,
+            degree: document.querySelector('[name="degree"]').value,
+            university: document.querySelector('[name="university"]').value,
+            graduation: document.querySelector('[name="Graduation"]').value,
+            professionalSummary: document.querySelector('[name="professionalSummary"]').value,
+            hobbies: document.querySelector('[name="hobbies"]').value,
+            achievements: document.querySelector('[name="achievements"]').value,
+            certifications: document.querySelector('[name="certifications"]').value,
+            projects: document.querySelector('[name="projects"]').value,
+            photo: reader.result, // Save Base64 image data
+          };
+
+          localStorage.setItem("resume_personal", JSON.stringify(personalData));
+          window.location.href = "workskill.html";
+        };
+
+        reader.readAsDataURL(file); // Convert image to Base64
+      } else {
+        alert("Please upload a photo.");
+      }
+    }
+  </script>
+</body>
+</html>
